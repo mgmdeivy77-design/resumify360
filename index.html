@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14122B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Resumify</title>
+<style>
+:root{--bg:#F3F1FA;--card:#fff;--ink:#1B1740;--mut:#6B6890;--ac:#5B3DF5;--hl:#FFE14D;--bd:#DDD9F0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#14122B;--card:#1F1C3D;--ink:#EEEBFF;--mut:#9C98C4;--ac:#8B73FF;--bd:#332F5E;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+main{flex:1;overflow-y:auto;padding:16px 16px 24px;max-width:720px;width:100%;margin:0 auto}
+nav{display:flex;border-top:1px solid var(--bd);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:14px 0;border:0;background:none;color:var(--mut);font:600 14px inherit;font-family:inherit}
+nav button.on{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
+h1{font:700 26px/1.2 Georgia,serif;margin:4px 0 14px}
+.v{display:none}.v.on{display:block}
+textarea,input,select{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:10px}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mut);margin:2px 0 4px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:700 16px inherit;font-family:inherit}
+.btn.s{background:var(--card);color:var(--ink);border:1px solid var(--bd);padding:10px;font-size:14px;width:auto;flex:1}
+.btn:disabled{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{padding:8px 12px;border:1px solid var(--bd);border-radius:20px;background:var(--card);color:var(--ink);font:14px inherit;font-family:inherit}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.out{font:17px/1.65 Georgia,serif}
+.out h2,.out h3,.out h4,.out h5{font-family:system-ui,sans-serif;line-height:1.25;margin:18px 0 6px}
+.out h2{font-size:22px}.out h3{font-size:18px}.out p{margin:8px 0}
+.out b{background:linear-gradient(transparent 58%,var(--hl) 58%);color:inherit}
+@media(prefers-color-scheme:dark){.out b{background:linear-gradient(transparent 58%,#6B5A00 58%)}}
+.out ul{padding-left:20px}.out code{background:var(--bg);padding:1px 5px;border-radius:5px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.msg{padding:10px 12px;border-radius:12px;margin:8px 0;font-size:15px;white-space:pre-wrap}
+.msg.user{background:var(--ac);color:#fff;margin-left:36px}.msg.model{background:var(--bg);margin-right:36px}
+.it{display:flex;gap:10px;align-items:center}.it>div{flex:1;min-width:0}
+.it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it small{color:var(--mut)}
+.x{border:0;background:none;color:var(--mut);font-size:22px;padding:6px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:10px;display:none;z-index:9;font-size:14px}
+.sp{display:inline-block;width:16px;height:16px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes r{to{transform:rotate(360deg)}}
+.fc{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;font:20px/1.4 Georgia,serif;padding:20px;border:2px dashed var(--bd);border-radius:14px;margin:10px 0}
+.fc small{font:13px system-ui;color:var(--mut)}
+.q{font:600 18px/1.4 system-ui;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.opt.ok{border-color:#1a9e5c;background:#1a9e5c26}.opt.no{border-color:#d33;background:#d3333326}
+#fb p{margin:10px 0}
+.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn .i{vertical-align:-5px;margin-right:6px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd)}
+.top .lg{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#5B3DF5,#A78BFA);color:#fff;display:grid;place-items:center}
+.top b{font-size:19px}.top small{margin-left:auto;color:var(--mut);font-weight:600}
+.card{border-radius:16px;box-shadow:0 1px 3px #1b174014}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;padding:9px 0 10px}
+nav button.on{box-shadow:none}nav .i{width:24px;height:24px}
+.fl{text-align:center;cursor:pointer}
+.tiles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px 8px;padding:2px 16px 8px}
+.tile{flex:none;width:96px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border:2px solid var(--bd);border-radius:16px;background:var(--card);color:var(--ink);font:600 13px/1.2 system-ui}
+.tile span{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 20%,transparent);color:var(--sc)}
+.tile.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,var(--card))}.tile.on span{background:var(--sc);color:#fff}
+.sdesc{font-size:14px;margin:0 0 14px;padding:10px 12px;border-left:4px solid var(--sc);background:color-mix(in srgb,var(--sc) 10%,transparent);border-radius:0 10px 10px 0}
+details.card summary{font-weight:600;cursor:pointer}details.card .row{margin-top:10px}
+.sb{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;color:#fff;background:linear-gradient(135deg,var(--sc),color-mix(in srgb,var(--sc) 55%,#000));margin-bottom:10px}
+.sb b{display:block;font-size:18px}.sb small{opacity:.9}.sbi{width:44px;height:44px;border-radius:14px;background:#ffffff33;display:grid;place-items:center}.sbi .i{width:24px;height:24px}
+.mt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.mt span{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:4px 10px}.mt .i{width:15px;height:15px}
+.out{font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.out.acad{font-family:Georgia,serif}.out.eli5{font-size:18px}
+.out h2{font-size:19px;padding-left:10px;border-left:4px solid var(--sc);margin:22px 0 8px}.out h2:first-child{margin-top:4px}
+.out h3{font-size:17px;color:var(--sc)}
+.out b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sc) 32%,transparent) 62%)}
+.out li{margin:7px 0}.out li::marker{color:var(--sc)}
+.out blockquote{margin:12px 0 4px;padding:12px 14px;border-left:4px solid var(--sc);background:color-mix(in srgb,var(--sc) 10%,transparent);border-radius:0 12px 12px 0;font-style:italic}
+.out hr{border:0;border-top:1px solid var(--bd);margin:16px 0}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--bd);border-radius:12px}
+.out table{border-collapse:collapse;width:100%;font-size:14.5px}.out th{background:color-mix(in srgb,var(--sc) 18%,transparent);text-align:left}.out th,.out td{padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}.out tr:last-child td{border-bottom:0}
+.ts{font:600 12px ui-monospace,monospace;background:var(--sc);color:#fff;border-radius:6px;padding:1px 6px;margin-right:4px}
+.out.capitulos b{background:none}
+.out.capitulos ul{list-style:none;padding-left:0;margin-left:8px;border-left:2px solid var(--sc)}
+.out.capitulos li{position:relative;padding:0 0 12px 18px}
+.out.capitulos li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--sc)}
+.out li.ck{list-style:none;display:flex;gap:10px;margin-left:-20px;cursor:pointer}
+.ck i{flex:none;width:20px;height:20px;border:2px solid var(--sc);border-radius:6px;margin-top:4px}
+.ck.dn i{background:var(--sc)}.ck.dn span{opacity:.5;text-decoration:line-through}
+.bar .btn.s{display:flex;align-items:center;justify-content:center;gap:6px}.bar .btn.s .i{margin:0;width:18px;height:18px}.bar .pr{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ch{display:flex;align-items:center;gap:8px}
+.li{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 20%,transparent);color:var(--sc);flex:none}
+.x .i{width:20px;height:20px}
+.kp{display:flex;gap:10px;margin-bottom:12px}.kp div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center}.kp b{display:block;font-size:26px;color:var(--ac)}.kp small{color:var(--mut)}
+.br{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:14px}.br span{flex:0 0 118px;display:flex;align-items:center;gap:6px}.br .i{width:16px;height:16px}
+.br i{flex:1;height:10px;border-radius:6px;background:var(--bd);position:relative;overflow:hidden}.br i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--sc);border-radius:6px}.br em{font-style:normal;color:var(--mut);min-width:28px;text-align:right}
+.tiles3{gap:10px;margin-bottom:12px}.tiles3 button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px;border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--ink);font:600 13px/1.2 system-ui;text-align:center}.tiles3 .i{width:26px;height:26px;color:var(--ac)}
+#pstat:empty{display:none}#pstat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:4px 14px 14px;margin-bottom:12px}
+.pb{height:6px;border-radius:4px;background:var(--bd);margin-bottom:8px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ac)}
+.dn{width:120px;height:120px;color:var(--ink)}
+.yt{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px;margin:12px 0}
+.yt .th{position:relative;flex:none;width:128px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#222;display:block}
+.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.pl{position:absolute;inset:0;display:grid;place-items:center}
+.pl .i{width:36px;height:36px;padding:9px;border-radius:50%;background:#000b;color:#fff;fill:#fff}
+.yi{min-width:0}.yi b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.3}
+.yi small{display:flex;align-items:center;gap:4px;color:var(--ac);font-weight:600;margin-top:6px}.yi small .i{width:14px;height:14px;fill:currentColor}
+.lt{width:72px;height:48px;object-fit:cover;border-radius:10px;border:2px solid var(--sc);flex:none}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible;margin:0 0 8px;padding:0}
+.tile{width:auto;padding:10px 4px;gap:6px;font-size:12.5px}.tile span{width:36px;height:36px}
+.tiles.cl .tile:nth-child(n+7){display:none}
+.more{width:100%;margin-bottom:12px;display:block;text-align:center}
+[hidden]{display:none!important}.top .btn.s{flex:none;width:auto;padding:6px 10px;font-size:13px}
+@media print{.top,nav,.bar,#chatbox,#toast,.no{display:none!important}body,main{display:block;height:auto;overflow:visible}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></symbol><symbol id="i-lib" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15V4h11"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 14v6h14v-6"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></symbol><symbol id="i-align" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10M4 18h14"/></symbol><symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol><symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3L3 8l9 5 9-5zM3 13l9 5 9-5"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M9 5v14"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><path d="M3 8h13v11H3zM8 8V5h13v11h-5"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M7 7h4v4c0 3-1 5-4 6M15 7h4v4c0 3-1 5-4 6"/></symbol><symbol id="i-checks" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></symbol><symbol id="i-wand" viewBox="0 0 24 24"><path d="M5 19L15 9M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 13l.7 1.3 1.3.7-1.3.7-.7 1.3-.7-1.3-1.3-.7 1.3-.7z"/></symbol></svg>
+<header class="top"><span class="lg"><svg class="i"><use href="#i-spark"/></svg></span><b>Resumify</b><small id="ttl">Resumir</small><button class="btn s" id="inst" type="button" hidden><svg class="i"><use href="#i-dl"/></svg>Instalar</button></header>
+<main>
+<section id="v-new" class="v on">
+ <div class="card"><label>Enlace de YouTube o texto</label>
+ <textarea id="inp" placeholder="Pega un enlace de YouTube o el texto que quieres resumir"></textarea>
+ <div class="row"><button class="btn s" id="pst" type="button"><svg class="i"><use href="#i-paste"/></svg>Pegar</button><label class="btn s fl" for="file"><svg class="i"><use href="#i-pdf"/></svg>Adjuntar<input type="file" id="file" accept=".pdf,.txt,.md,image/*" hidden></label></div>
+ <div id="pv"></div><small id="fn" style="color:var(--mut);display:block;margin-top:8px"></small></div>
+ <label>¿Qué tipo de resumen necesitas?</label>
+ <div class="tiles cl" id="styles"></div><button class="btn s more" id="more" type="button">Ver todos los tipos (+6)</button><div class="sdesc" id="sdesc"></div>
+ <textarea id="custom" placeholder="Escribe tus instrucciones" style="display:none;min-height:70px"></textarea>
+ <details class="card"><summary>Resumir solo un tramo del video</summary><div class="row"><div><label>Desde (mm:ss)</label><input id="t0" placeholder="opcional"></div><div><label>Hasta (mm:ss)</label><input id="t1" placeholder="opcional"></div></div></details>
+ <button class="btn" id="go">Resumir</button>
+ <div id="res" style="margin-top:16px"></div>
+</section>
+<section id="v-lib" class="v"><div id="dash"></div><input id="q" placeholder="Buscar en tus resúmenes"><div id="list"></div></section>
+<section id="v-pra" class="v">
+ <label>Resumen</label><select id="psel"></select>
+ <label>Preguntas por tipo</label><select id="pn"><option>5</option><option selected>8</option><option>12</option></select>
+ <button class="btn" id="pgen">Generar práctica</button>
+ <p id="pinfo" style="color:var(--mut);font-size:14px"></p><div id="pstat"></div>
+ <div class="tiles3" id="pmodes" style="display:none"><button onclick="pstart('cards')"><svg class="i"><use href="#i-flip"/></svg>Tarjetas</button><button onclick="pstart('mc')"><svg class="i"><use href="#i-list"/></svg>Opción múltiple</button><button onclick="pstart('tf')"><svg class="i"><use href="#i-checks"/></svg>Verdadero o falso</button></div>
+ <div id="pbox"></div></section>
+<section id="v-set" class="v"><div class="card" id="instc"><b class="ch"><svg class="i"><use href="#i-dl"/></svg>Instalar en tu celular</b><p id="insttx" style="margin:8px 0;font-size:14px;color:var(--mut)"></p><button class="btn" id="inst2" type="button" hidden>Instalar Resumify</button></div>
+ <div class="card">
+  <label>API key de Gemini (se guarda solo en este teléfono)</label><input id="key" type="password" autocomplete="off" placeholder="AIza…">
+  <label>Modelo</label><input id="model">
+  <label>Idioma del resumen</label>
+  <select id="lang"><option>Español</option><option>English</option><option>Português</option><option>Français</option><option>Italiano</option><option>Deutsch</option></select>
+  <button class="btn" id="save">Guardar ajustes</button>
+ </div>
+ <div class="card"><div class="bar" style="margin:0"><button class="btn s" id="bk">Exportar copia</button><button class="btn s" id="im">Importar copia</button></div><input type="file" id="imf" accept=".json" style="display:none"></div>
+ <p style="color:var(--mut);font-size:13px">Los videos deben ser públicos. Tus datos y tu clave nunca pasan por un servidor propio: las consultas van directo a Google.</p>
+</section>
+</main>
+<div id="toast"></div>
+<nav><button data-v="new" class="on"><svg class="i"><use href="#i-spark"/></svg>Resumir</button><button data-v="pra"><svg class="i"><use href="#i-cap"/></svg>Practicar</button><button data-v="lib"><svg class="i"><use href="#i-lib"/></svg>Biblioteca</button><button data-v="set"><svg class="i"><use href="#i-gear"/></svg>Ajustes</button></nav>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{toast('Almacenamiento lleno: exporta una copia y borra resúmenes antiguos.')}}};
+let cfg={key:'',model:'gemini-2.5-flash',lang:'Español',...LS.get('rs_cfg',{})},items=LS.get('rs_items',[]),cur=null,st='simple',busy=false;
+const STY={simple:['Simple','Resumen claro y fiel para entender lo esencial rápido. Formato: una cita en bloque ("> ") con la idea central en una frase; luego 2 párrafos cortos; cierra con una línea "**En una frase:** …". Usa **negritas** en los conceptos clave.','#3B82F6','align','Lo esencial en un minuto.'],puntos:['Puntos clave','Formato: 8 a 12 viñetas "- " que empiecen con una **frase clave en negrita** seguida de una explicación breve. Agrúpalas bajo 2 o 3 subtítulos "## ".','#10B981','list','Ideas principales, listas para escanear.'],detallado:['Detallado','Formato: introducción de 2 líneas; una sección "## " por cada tema, con párrafos cortos y **negritas** en las ideas clave, sin omitir argumentos importantes; cierra con "## Conclusión".','#6366F1','layers','Cobertura completa por secciones.'],capitulos:['Capítulos','Formato: lista cronológica donde cada ítem es "- **[mm:ss] Título del capítulo** — 2 frases". Si no es video, usa [1], [2], [3]… en lugar del tiempo.','#F59E0B','clock','Línea de tiempo para ubicar cada tema.'],datos:['Datos','Extrae solo datos concretos. Agrupa en "## Cifras", "## Fechas", "## Personas y lugares", "## Definiciones" y "## Referencias" (omite las vacías); en cada grupo una tabla Markdown con columnas | Dato | Detalle |.','#14B8A6','table','Cifras, fechas y nombres en tablas.'],eli5:['Explícamelo fácil','Formato: "## La idea en simple" (3 frases con palabras sencillas), "## Una analogía" (comparación con algo cotidiano) y "## Lo que hay que recordar" (3 viñetas). Sin tecnicismos.','#EC4899','bulb','Explicado sin tecnicismos, con analogía.'],ejec:['Ejecutivo','Formato: una cita en bloque ("> ") con la conclusión principal; luego "## Contexto", "## Hallazgos" (viñetas) y "## Decisión o siguiente paso". Máximo 200 palabras.','#64748B','target','Decisión rápida en menos de 200 palabras.'],acad:['Académico','Formato: "## Tesis", "## Argumentos" (viñetas), "## Evidencia", "## Limitaciones" y "## Conclusión", con tono académico y **términos técnicos en negrita**.','#8B5CF6','cap','Tesis, argumentos y evidencia.'],estudio:['Estudio','Formato: "## Ideas principales" (viñetas), "## Conceptos clave" (viñetas "**Término:** definición") y "## Preguntas de repaso" (6, cada una con "**P:**" y su "**R:**").','#F97316','cards','Notas para aprender y repasar.'],citas:['Citas','Formato: de 6 a 10 citas casi textuales, cada una en bloque ("> ") seguida de una línea "— contexto breve". Aclara cuando parafrasees.','#F43F5E','quote','Las frases que más importan.'],tareas:['Acciones','Formato: "## Prioridad alta", "## Prioridad media" y "## Prioridad baja"; en cada una, casillas "- [ ] **Acción** — por qué y cómo hacerla".','#22C55E','checks','Lista de tareas lista para marcar.'],custom:['Personalizado','','#94A3B8','wand','Tú defines el formato.']};
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`,skey=it=>it.sk||Object.keys(STY).find(k=>STY[k][0]===it.style)||'simple',wc=t=>t.trim().split(/\s+/).length;
+const ytid=u=>((u||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1],VT={};let pvId='';
+const ytCard=(id,t)=>id?`<a class="yt" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.remove()"><span class="pl">${ic('play')}</span></span><span class="yi"><b>${esc(t||'Video de YouTube')}</b><small>${ic('play')}Ver el video original</small></span></a>`:'';
+function pvw(){const id=ytid($('#inp').value.split(/\s/).find(x=>YT.test(x))||'');
+ if(!id){pvId='';$('#pv').innerHTML='';return}
+ if(id===pvId)return;pvId=id;$('#pv').innerHTML=ytCard(id,VT[id]);
+ if(!VT[id])fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)).then(r=>r.json()).then(j=>{VT[id]=j.title;if(pvId===id)$('#pv').innerHTML=ytCard(id,j.title)}).catch(()=>{})}
+function head(it){const S=STY[skey(it)],w=wc(it.summary),ty={url:['play','Video'],text:['align','Texto'],file:['pdf','Archivo']}[it.src.type]||['align','Texto'],o=it.src.type==='text'?wc(it.src.text):0;
+ return (it.src.type==='url'?ytCard(ytid(it.src.url),it.src.vt):'')+`<div class="sb" style="--sc:${S[2]}"><span class="sbi">${ic(S[3])}</span><div><b>${S[0]}</b><small>${S[4]}</small></div></div><div class="mt"><span>${ic(ty[0])}${ty[1]}</span><span>${ic('clock')}${Math.max(1,Math.round(w/200))} min de lectura</span>${o>w?`<span>${ic('spark')}${Math.round((1-w/o)*100)}% más corto</span>`:''}</div>`}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',4500)}
+function md(t){let o='',l=0,tb=[];const inl=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<i>$2</i>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g,'<span class="ts">$1</span>');
+const cl=()=>{if(l){o+='</ul>';l=0}if(tb.length){const r=tb.filter(x=>!/^\s*\|?[\s:|-]+\|?\s*$/.test(x)).map(x=>x.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));o+='<div class="tw"><table>'+r.map((c,i)=>'<tr>'+c.map(z=>i?`<td>${inl(z)}</td>`:`<th>${inl(z)}</th>`).join('')+'</tr>').join('')+'</table></div>';tb=[]}};
+for(const r of esc(t).split('\n')){let m;
+ if(/^\s*\|/.test(r)){if(l){o+='</ul>';l=0}tb.push(r);continue}
+ if(m=r.match(/^\s*(?:[-*]|\d+\.) (\[[ xX]\] )?(.+)/)){if(tb.length)cl();if(!l){o+='<ul>';l=1}o+=m[1]?`<li class="ck"><i></i><span>${inl(m[2])}</span></li>`:'<li>'+inl(m[2])+'</li>';continue}
+ cl();
+ if(m=r.match(/^(#{1,4}) (.+)/)){const n=m[1].length+1;o+=`<h${n}>${inl(m[2])}</h${n}>`}
+ else if(m=r.match(/^&gt; ?(.*)/))o+='<blockquote>'+inl(m[1])+'</blockquote>';
+ else if(/^\s*---+\s*$/.test(r))o+='<hr>';
+ else if(r.trim())o+='<p>'+inl(r)+'</p>'}
+cl();return o}
+const SYS=()=>`Eres un asistente experto en resumir con fidelidad. Responde en ${cfg.lang}. Usa solo el contenido proporcionado; si algo no aparece en él, dilo en lugar de inventarlo. Formato Markdown. La primera línea debe ser un título con el formato "# Título".`;
+async function gem(contents,o={}){
+ if(!cfg.key)throw new Error('Primero pega tu API key de Gemini en Ajustes.');
+ let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents,systemInstruction:{parts:[{text:o.sys||SYS()}]},generationConfig:{temperature:.3,...(o.json?{responseMimeType:"application/json"}:{})}})})}catch{throw new Error('Sin conexión. Resumir y chatear requieren internet; la biblioteca funciona sin ella.')}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(j.error?.message||'Error '+r.status);
+ const p=j.candidates?.[0]?.content?.parts;
+ if(!p)throw new Error('Sin respuesta: el video puede ser privado o el contenido fue bloqueado.');
+ return p.map(x=>x.text||'').join('')}
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+const YT=/^https?:\/\/(www\.|m\.|music\.)?(youtube\.com|youtu\.be)\//i;
+function srcParts(it){return it.src.type==='url'?[{file_data:{file_uri:it.src.url}}]:it.src.type==='text'?[{text:'CONTENIDO:\n'+it.src.text}]:[{text:'CONTENIDO (resumen previo del documento):\n'+it.summary}]}
+async function run(){
+ if(busy)return;const v=$('#inp').value.trim(),f=$('#file').files[0];let src,parts;
+ try{
+  if(f){if(f.size>18e6)return toast('El archivo supera 18 MB.');parts=[{inline_data:{mime_type:f.type||'application/pdf',data:await b64(f)}}];src={type:'file',name:f.name}}
+  else if(YT.test(v.split(/\s/).find(x=>YT.test(x))||'')){const u0=v.split(/\s/).find(x=>YT.test(x)),id=ytid(u0),u=id?'https://www.youtube.com/watch?v='+id:u0;src={type:'url',url:u,vt:VT[id]};parts=[{file_data:{file_uri:u}}]}
+  else if(/^https?:\/\/\S+$/.test(v))return toast('Solo puedo leer enlaces de YouTube. Para otras páginas, pega el texto.');
+  else if(v.length>=40){src={type:'text',text:v.slice(0,60000)};parts=[{text:'CONTENIDO:\n'+v.slice(0,60000)}]}
+  else return toast('Pega un enlace de YouTube, un texto de al menos 40 caracteres o adjunta un archivo.');
+  const ins=st==='custom'?$('#custom').value.trim():STY[st][1];if(!ins)return toast('Escribe tus instrucciones.');
+  const a=$('#t0').value.trim(),b=$('#t1').value.trim();
+  const seg=src.type==='url'&&(a||b)?` Limítate al segmento del video entre ${a||'00:00'} y ${b||'el final'}.`:'';
+  busy=true;$('#go').disabled=true;$('#go').innerHTML='<span class="sp"></span>Resumiendo…';
+  const txt=await gem([{role:'user',parts:[...parts,{text:`Tarea: ${ins}${seg}${src.type==='url'?' Incluye marcas de tiempo [mm:ss] cuando ayuden a ubicar el dato.':''}`}]}]);
+  const title=(txt.match(/^#\s+(.+)/m)||[])[1]||(src.name||'Resumen');
+  cur={id:Date.now(),title,style:STY[st][0],sk:st,date:new Date().toISOString(),src,summary:txt,chat:[]};
+  if(src.type==='file')delete cur.src.data;
+  items.unshift(cur);LS.set('rs_items',items);show(cur);
+ }catch(e){toast(e.message)}finally{busy=false;$('#go').disabled=false;$('#go').textContent='Resumir'}}
+function show(it){cur=it;sw('new');$('#res').innerHTML=head(it)+`<div class="card" style="--sc:${STY[skey(it)][2]}"><div class="out ${skey(it)}">${md(it.summary)}</div>
+<div class="bar no"><button class="btn s" onclick="cp()">${ic('copy')}Copiar</button><button class="btn s" onclick="dl()">${ic('dl')}.md</button><button class="btn s" onclick="shr()">${ic('share')}Enviar</button><button class="btn s" onclick="print()">${ic('pdf')}PDF</button><button class="btn s pr" onclick="sw('pra')">${ic('cap')}Practicar</button></div></div>
+<div class="card" id="chatbox"><b class="ch">${ic('chat')}Pregunta sobre el contenido</b><div id="msgs">${it.chat.map(m=>`<div class="msg ${m.r}">${esc(m.t)}</div>`).join('')}</div>
+<div class="row" style="margin-top:10px"><input id="ci" placeholder="¿Qué quieres saber?" style="margin:0;flex:3"><button class="btn" id="cs" style="flex:none;width:52px;padding:12px" onclick="ask()" aria-label="Enviar">${ic('send')}</button></div></div>`;
+$('#res').scrollIntoView({behavior:'smooth'})}
+async function ask(){
+ const i=$('#ci'),q=i.value.trim();if(!q||!cur||busy)return;busy=true;i.value='';
+ const M=$('#msgs');M.insertAdjacentHTML('beforeend',`<div class="msg user">${esc(q)}</div>`);
+ const w=document.createElement('div');w.className='msg model';w.textContent='…';M.appendChild(w);
+ try{const h=cur.chat.map(m=>({role:m.r,parts:[{text:m.t}]}));
+  const a=await gem([{role:'user',parts:[...srcParts(cur),{text:'Este es el contenido base. Responde mis preguntas usando solo este contenido.'}]},{role:'model',parts:[{text:cur.summary}]},...h,{role:'user',parts:[{text:q}]}]);
+  w.textContent=a;cur.chat.push({r:'user',t:q},{r:'model',t:a});LS.set('rs_items',items)}
+ catch(e){w.remove();toast(e.message)}finally{busy=false}}
+const cp=()=>navigator.clipboard.writeText(cur.summary).then(()=>toast('Copiado'),()=>toast('No se pudo copiar'));
+function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cur.summary],{type:'text/markdown'}));a.download=cur.title.replace(/[^\w\- áéíóúñ]/gi,'').slice(0,50)+'.md';a.click()}
+const shr=()=>navigator.share?navigator.share({title:cur.title,text:cur.summary}).catch(()=>{}):cp();
+function lib(){const q=$('#q').value.toLowerCase(),L=items.filter(i=>(i.title+i.summary).toLowerCase().includes(q)),cnt={};
+ items.forEach(i=>{const k=skey(i);cnt[k]=(cnt[k]||0)+1});const mx=Math.max(1,...Object.values(cnt));
+ $('#dash').innerHTML=items.length?`<div class="kp"><div><b>${items.length}</b><small>resúmenes</small></div><div><b>${items.filter(i=>i.practice).length}</b><small>con práctica</small></div><div><b>${items.reduce((a,i)=>a+(i.chat||[]).length/2,0)|0}</b><small>preguntas</small></div></div><div class="card" style="padding-top:6px"><b>Por tipo de resumen</b>`+Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="br"><span>${ic(STY[k][3])}${STY[k][0]}</span><i style="--w:${n/mx*100}%;--sc:${STY[k][2]}"></i><em>${n}</em></div>`).join('')+'</div>':'';
+ $('#list').innerHTML=L.length?L.map(i=>{const S=STY[skey(i)];return `<div class="card it" style="--sc:${S[2]}">${i.src.type==='url'&&ytid(i.src.url)?`<img class="lt" src="https://i.ytimg.com/vi/${ytid(i.src.url)}/mqdefault.jpg" alt="" onerror="this.remove()">`:`<span class="li">${ic(S[3])}</span>`}<div onclick="open_(${i.id})"><b>${esc(i.title)}</b><small>${S[0]} · ${new Date(i.date).toLocaleDateString('es')}${i.practice?' · práctica lista':''}</small></div><button class="x" onclick="del(${i.id})" aria-label="Borrar">${ic('trash')}</button></div>`}).join(''):'<p style="color:var(--mut)">Aún no hay resúmenes. Los que crees se guardan aquí y se leen sin conexión.</p>'}
+const open_=id=>show(items.find(i=>i.id===id)),del=id=>{if(confirm('¿Borrar este resumen?')){items=items.filter(i=>i.id!==id);LS.set('rs_items',items);lib()}};
+function sw(v){document.querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='lib')lib();if(v==='pra')pra();$('#ttl').textContent={new:'Resumir',pra:'Practicar',lib:'Biblioteca',set:'Ajustes'}[v];$('main').scrollTop=0}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>sw(b.dataset.v));
+const selStyle=k=>{st=k;document.querySelectorAll('#styles .tile').forEach(c=>c.classList.toggle('on',c.dataset.k===k));$('#custom').style.display=k==='custom'?'block':'none';const d=$('#sdesc');d.style.setProperty('--sc',STY[k][2]);d.innerHTML=`<b>${STY[k][0]}:</b> ${STY[k][4]}`};
+$('#styles').innerHTML=Object.entries(STY).map(([k,v])=>`<button class="tile" data-k="${k}" style="--sc:${v[2]}"><span>${ic(v[3])}</span>${v[0]}</button>`).join('');
+$('#styles').onclick=e=>{const b=e.target.closest('[data-k]');if(b)selStyle(b.dataset.k)};selStyle('simple');
+$('#go').onclick=run;$('#q').oninput=lib;
+$('#key').value=cfg.key;$('#model').value=cfg.model;$('#lang').value=cfg.lang;
+$('#save').onclick=()=>{cfg={key:$('#key').value.trim(),model:$('#model').value.trim()||'gemini-2.5-flash',lang:$('#lang').value};LS.set('rs_cfg',cfg);toast('Ajustes guardados');sw('new')};
+$('#bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items)],{type:'application/json'}));a.download='resumify-copia.json';a.click()};
+$('#im').onclick=()=>$('#imf').click();
+$('#imf').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text()),ids=new Set(items.map(i=>i.id));items=[...items,...d.filter(i=>i.id&&i.summary&&!ids.has(i.id))].sort((a,b)=>b.id-a.id);LS.set('rs_items',items);toast('Copia importada')}catch{toast('Archivo no válido')}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mcShuf=x=>{const s=shuf(x.o.map((t,k)=>({t,r:k===x.c})));return{...x,o:s.map(z=>z.t),c:s.findIndex(z=>z.r)}};
+let P=null;const pitem=()=>items.find(i=>i.id==$('#psel').value);
+function pra(){$('#psel').innerHTML=items.map(i=>`<option value="${i.id}">${esc(i.title).slice(0,60)}</option>`).join('')||'<option value="">Sin resúmenes</option>';if(cur&&items.includes(cur))$('#psel').value=cur.id;pinfo()}
+function pinfo(){const it=pitem(),p=it?.practice,s=it?.stats||{},N={cards:'Tarjetas',mc:'Opción múltiple',tf:'Verdadero o falso'};
+ $('#pinfo').textContent=!it?'Crea o abre un resumen para practicar.':p?`${p.cards.length} tarjetas, ${p.mc.length} de opción múltiple y ${p.tf.length} de verdadero o falso.`:'Aún no hay práctica para este resumen. Genérala para empezar.';
+ $('#pgen').textContent=p?'Generar nuevo set':'Generar práctica';$('#pmodes').style.display=p?'flex':'none';$('#pstat').innerHTML=Object.keys(s).map(k=>`<div class="br"><span>${N[k]}</span><i style="--w:${s[k].s/s[k].n*100}%;--sc:#8B73FF"></i><em>${s[k].s}/${s[k].n}</em></div>`).join('');$('#pbox').innerHTML=''}
+async function pgen(){const it=pitem();if(!it||busy)return;busy=true;$('#pgen').disabled=true;$('#pgen').innerHTML='<span class="sp"></span>Creando…';
+ try{const n=$('#pn').value;
+  const parts=[...(it.src.type==='file'?[]:srcParts(it)),{text:`Resumen del contenido:\n${it.summary}\n\nCrea material de práctica en ${cfg.lang} basado SOLO en el contenido. Devuelve un JSON con tres listas de ${n} elementos cada una: "cards" [{"q":pregunta o concepto,"a":respuesta breve y precisa}], "mc" [{"q":pregunta,"o":[4 opciones plausibles],"c":índice 0-3 de la correcta,"e":explicación de una frase}], "tf" [{"s":afirmación,"v":true o false,"e":explicación de una frase}]. Cubre ideas distintas, evalúa comprensión y no solo memoria literal, haz que cerca de la mitad de las afirmaciones sean falsas con errores sutiles, y varía la posición de la opción correcta.`}];
+  const t=await gem([{role:'user',parts}],{json:1,sys:'Eres un docente experto en diseñar evaluaciones fieles al material. Responde únicamente con JSON válido.'});
+  const j=JSON.parse(t.replace(/```json|```/g,'').trim());
+  const p={cards:(j.cards||[]).filter(x=>x.q&&x.a),mc:(j.mc||[]).filter(x=>x.q&&Array.isArray(x.o)&&x.o.length===4&&Number.isInteger(x.c)&&x.c>=0&&x.c<4),tf:(j.tf||[]).filter(x=>x.s&&typeof x.v==='boolean')};
+  if(!p.cards.length&&!p.mc.length&&!p.tf.length)throw new Error('La IA no devolvió preguntas válidas. Intenta de nuevo.');
+  it.practice=p;LS.set('rs_items',items)}
+ catch(e){toast(e instanceof SyntaxError?'La respuesta no tuvo formato válido. Intenta de nuevo.':e.message)}
+ finally{busy=false;$('#pgen').disabled=false;pinfo()}}
+function pstart(m,only){const it=pitem();if(!it?.practice)return;const L=shuf(only||it.practice[m]).map(x=>m==='mc'?mcShuf(x):x);P={m,it,L,i:0,ok:0,bad:[],flip:false,done:false,retry:!!only};prender()}
+function prender(){const b=$('#pbox'),{m,L,i}=P;if(i>=L.length)return fin();const x=L[i],h=`<div class="card"><div class="pb"><i style="width:${i/L.length*100}%"></i></div><small style="color:var(--mut)">${i+1} de ${L.length}</small>`;
+ if(m==='cards')b.innerHTML=h+`<div class="fc" onclick="pflip()"><div>${esc(P.flip?x.a:x.q)}</div><small>${P.flip?'Respuesta':'Toca para ver la respuesta'}</small></div>`+(P.flip?'<div class="row"><button class="btn s" onclick="grade(0)">Repasar</button><button class="btn" onclick="grade(1)">La sabía</button></div>':'')+'</div>';
+ else if(m==='mc')b.innerHTML=h+`<p class="q">${esc(x.q)}</p>`+x.o.map((t,k)=>`<button class="opt" data-k="${k}" onclick="pick(${k})">${esc(t)}</button>`).join('')+'<div id="fb"></div></div>';
+ else b.innerHTML=h+`<p class="q">${esc(x.s)}</p><button class="opt" data-k="1" onclick="pick(1)">Verdadero</button><button class="opt" data-k="0" onclick="pick(0)">Falso</button><div id="fb"></div></div>`}
+const pflip=()=>{P.flip=true;prender()};
+function grade(v){v?P.ok++:P.bad.push(P.L[P.i]);pnext()}
+function pick(k){if(P.done)return;P.done=true;const x=P.L[P.i],r=P.m==='mc'?x.c:(x.v?1:0),good=k===r;good?P.ok++:P.bad.push(x);
+ document.querySelectorAll('.opt').forEach(e=>{e.disabled=true;if(+e.dataset.k===r)e.classList.add('ok');else if(+e.dataset.k===k)e.classList.add('no')});
+ $('#fb').innerHTML=`<p><b>${good?'Correcto.':'Incorrecto.'}</b> ${esc(x.e||'')}</p><button class="btn" onclick="pnext()">Siguiente</button>`}
+function pnext(){P.i++;P.flip=false;P.done=false;prender()}
+function fin(){const n=P.L.length,pct=Math.round(P.ok/n*100),col=pct>=80?'#1a9e5c':pct>=50?'#F59E0B':'#d33';if(!P.retry){(P.it.stats??={})[P.m]={s:P.ok,n,d:Date.now()};LS.set('rs_items',items)}
+ $('#pbox').innerHTML=`<div class="card" style="text-align:center"><svg viewBox="0 0 36 36" class="dn"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--bd)" stroke-width="3.5"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${pct} 100" transform="rotate(-90 18 18)"/><text x="18" y="20.6" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor">${pct}%</text></svg><h2 style="margin:6px 0">${P.ok} de ${n}</h2><p>${P.ok===n?'Dominas este contenido.':'Repasa lo que fallaste para fijarlo.'}</p>`+(P.bad.length?`<button class="btn" onclick="pstart(P.m,P.bad)">Repasar ${P.bad.length} fallada${P.bad.length>1?'s':''}</button><div style="height:8px"></div>`:'')+'<button class="btn s" style="width:100%" onclick="pstart(P.m)">Reiniciar</button></div>'}
+$('#inp').oninput=pvw;$('#more').onclick=()=>{const c=$('#styles').classList.toggle('cl');$('#more').textContent=c?'Ver todos los tipos (+'+(Object.keys(STY).length-6)+')':'Ver menos'};$('#pgen').onclick=pgen;$('#psel').onchange=pinfo;
+$('#pst').onclick=()=>navigator.clipboard.readText().then(t=>{$('#inp').value=t;pvw()},()=>toast('No pude acceder al portapapeles: pega manualmente.'));
+$('#file').onchange=e=>$('#fn').textContent=e.target.files[0]?'Adjunto: '+e.target.files[0].name:'';
+document.addEventListener('click',e=>{const c=e.target.closest('.ck');if(c)c.classList.toggle('dn')});
+let dp=null;const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function instUI(){const t=$('#insttx');
+ if(sa){t.textContent='Resumify ya está instalada en este dispositivo.';$('#inst').hidden=$('#inst2').hidden=true;return}
+ $('#inst').hidden=$('#inst2').hidden=!dp;
+ t.textContent=dp?'Instálala para abrirla como una app, a pantalla completa, y para recibir enlaces con Compartir.':ios?'En iPhone: abre esta página en Safari, toca Compartir y luego "Añadir a pantalla de inicio".':'Abre el menú ⋮ de Chrome y toca "Instalar aplicación" o "Añadir a pantalla de inicio". Si no aparece, abre la página con internet y vuelve a intentarlo.'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;instUI()});
+addEventListener('appinstalled',()=>{dp=null;instUI()});
+$('#inst').onclick=$('#inst2').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;instUI()};instUI();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(()=>{const p=new URLSearchParams(location.search),s=[p.get('url'),p.get('text'),p.get('title')].filter(Boolean).join(' ');if(!s)return;
+ const u=(s.match(/https?:\/\/\S+/)||[])[0];$('#inp').value=u||s;pvw();history.replaceState(null,'',location.pathname);if(u&&YT.test(u)&&cfg.key)run()})();
+</script></body></html>
