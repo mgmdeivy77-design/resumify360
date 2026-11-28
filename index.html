@@ -111,15 +111,16 @@ details.card summary{font-weight:600;cursor:pointer}details.card .row{margin-top
 .tiles.cl .tile:nth-child(n+7){display:none}
 .more{width:100%;margin-bottom:12px;display:block;text-align:center}
 [hidden]{display:none!important}.top .btn.s{flex:none;width:auto;padding:6px 10px;font-size:13px}
+.hint{font-size:13.5px;color:var(--mut);background:color-mix(in srgb,var(--ac) 8%,transparent);border-left:4px solid var(--ac);padding:8px 10px;border-radius:0 10px 10px 0;margin:8px 0 0}
 @media print{.top,nav,.bar,#chatbox,#toast,.no{display:none!important}body,main{display:block;height:auto;overflow:visible}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></symbol><symbol id="i-lib" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15V4h11"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 14v6h14v-6"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></symbol><symbol id="i-align" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10M4 18h14"/></symbol><symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol><symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3L3 8l9 5 9-5zM3 13l9 5 9-5"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M9 5v14"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><path d="M3 8h13v11H3zM8 8V5h13v11h-5"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M7 7h4v4c0 3-1 5-4 6M15 7h4v4c0 3-1 5-4 6"/></symbol><symbol id="i-checks" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></symbol><symbol id="i-wand" viewBox="0 0 24 24"><path d="M5 19L15 9M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 13l.7 1.3 1.3.7-1.3.7-.7 1.3-.7-1.3-1.3-.7 1.3-.7z"/></symbol></svg>
 <header class="top"><span class="lg"><svg class="i"><use href="#i-spark"/></svg></span><b>Resumify</b><small id="ttl">Resumir</small><button class="btn s" id="inst" type="button" hidden><svg class="i"><use href="#i-dl"/></svg>Instalar</button></header>
 <main>
 <section id="v-new" class="v on">
- <div class="card"><label>Enlace de YouTube o texto</label>
- <textarea id="inp" placeholder="Pega un enlace de YouTube o el texto que quieres resumir"></textarea>
- <div class="row"><button class="btn s" id="pst" type="button"><svg class="i"><use href="#i-paste"/></svg>Pegar</button><label class="btn s fl" for="file"><svg class="i"><use href="#i-pdf"/></svg>Adjuntar<input type="file" id="file" accept=".pdf,.txt,.md,image/*" hidden></label></div>
+ <div class="card"><label>Enlace de YouTube, TikTok o texto</label>
+ <textarea id="inp" placeholder="Pega un enlace de YouTube o TikTok, o el texto que quieres resumir"></textarea>
+ <div class="row"><button class="btn s" id="pst" type="button"><svg class="i"><use href="#i-paste"/></svg>Pegar</button><label class="btn s fl" for="file"><svg class="i"><use href="#i-pdf"/></svg>Adjuntar<input type="file" id="file" accept=".pdf,.txt,.md,image/*,video/*,.mp4,.mov,.webm" hidden></label></div>
  <div id="pv"></div><small id="fn" style="color:var(--mut);display:block;margin-top:8px"></small></div>
  <label>¿Qué tipo de resumen necesitas?</label>
  <div class="tiles cl" id="styles"></div><button class="btn s more" id="more" type="button">Ver todos los tipos (+6)</button><div class="sdesc" id="sdesc"></div>
@@ -158,12 +159,15 @@ const STY={simple:['Simple','Resumen claro y fiel para entender lo esencial ráp
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`,skey=it=>it.sk||Object.keys(STY).find(k=>STY[k][0]===it.style)||'simple',wc=t=>t.trim().split(/\s+/).length;
 const ytid=u=>((u||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1],VT={};let pvId='';
 const ytCard=(id,t)=>id?`<a class="yt" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.remove()"><span class="pl">${ic('play')}</span></span><span class="yi"><b>${esc(t||'Video de YouTube')}</b><small>${ic('play')}Ver el video original</small></span></a>`:'';
-function pvw(){const id=ytid($('#inp').value.split(/\s/).find(x=>YT.test(x))||'');
+const TTR=/https?:\/\/(?:[\w-]+\.)?tiktok\.com\/\S+/i,TTH='<p class="hint">Gemini no puede abrir enlaces de TikTok. Guarda el video en tu teléfono (TikTok: Compartir → Guardar video) y toca <b>Adjuntar</b> para resumirlo.</p>';
+const tkCard=(u,j)=>`<a class="yt" href="${esc(u)}" target="_blank" rel="noopener"><span class="th">${j&&j.thumbnail_url?`<img src="${esc(j.thumbnail_url)}" alt="" onerror="this.remove()">`:''}<span class="pl">${ic('play')}</span></span><span class="yi"><b>${esc((j&&j.title)||'Video de TikTok')}</b><small>${ic('play')}Ver el original en TikTok</small></span></a>`;
+function tkp(u){$('#pv').innerHTML=tkCard(u)+TTH;fetch('/api/tiktok?url='+encodeURIComponent(u)).then(r=>r.json()).then(j=>{if(pvId===u&&j.title!==undefined)$('#pv').innerHTML=tkCard(u,j)+TTH}).catch(()=>{})}
+function pvw(){const tu=($('#inp').value.match(TTR)||[])[0];if(tu){if(tu!==pvId){pvId=tu;tkp(tu)}return}const id=ytid($('#inp').value.split(/\s/).find(x=>YT.test(x))||'');
  if(!id){pvId='';$('#pv').innerHTML='';return}
  if(id===pvId)return;pvId=id;$('#pv').innerHTML=ytCard(id,VT[id]);
  if(!VT[id])fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)).then(r=>r.json()).then(j=>{VT[id]=j.title;if(pvId===id)$('#pv').innerHTML=ytCard(id,j.title)}).catch(()=>{})}
-function head(it){const S=STY[skey(it)],w=wc(it.summary),ty={url:['play','Video'],text:['align','Texto'],file:['pdf','Archivo']}[it.src.type]||['align','Texto'],o=it.src.type==='text'?wc(it.src.text):0;
- return (it.src.type==='url'?ytCard(ytid(it.src.url),it.src.vt):'')+`<div class="sb" style="--sc:${S[2]}"><span class="sbi">${ic(S[3])}</span><div><b>${S[0]}</b><small>${S[4]}</small></div></div><div class="mt"><span>${ic(ty[0])}${ty[1]}</span><span>${ic('clock')}${Math.max(1,Math.round(w/200))} min de lectura</span>${o>w?`<span>${ic('spark')}${Math.round((1-w/o)*100)}% más corto</span>`:''}</div>`}
+function head(it){const S=STY[skey(it)],w=wc(it.summary),ty={url:['play','Video'],text:['align','Texto'],file:it.src.video?['play','Video']:['pdf','Archivo']}[it.src.type]||['align','Texto'],o=it.src.type==='text'?wc(it.src.text):0;
+ return (it.src.type==='url'?ytCard(ytid(it.src.url),it.src.vt):'')+(it.src.link?tkCard(it.src.link):'')+`<div class="sb" style="--sc:${S[2]}"><span class="sbi">${ic(S[3])}</span><div><b>${S[0]}</b><small>${S[4]}</small></div></div><div class="mt"><span>${ic(ty[0])}${ty[1]}</span><span>${ic('clock')}${Math.max(1,Math.round(w/200))} min de lectura</span>${o>w?`<span>${ic('spark')}${Math.round((1-w/o)*100)}% más corto</span>`:''}</div>`}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',4500)}
 function md(t){let o='',l=0,tb=[];const inl=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<i>$2</i>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g,'<span class="ts">$1</span>');
 const cl=()=>{if(l){o+='</ul>';l=0}if(tb.length){const r=tb.filter(x=>!/^\s*\|?[\s:|-]+\|?\s*$/.test(x)).map(x=>x.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));o+='<div class="tw"><table>'+r.map((c,i)=>'<tr>'+c.map(z=>i?`<td>${inl(z)}</td>`:`<th>${inl(z)}</th>`).join('')+'</tr>').join('')+'</table></div>';tb=[]}};
@@ -191,8 +195,9 @@ function srcParts(it){return it.src.type==='url'?[{file_data:{file_uri:it.src.ur
 async function run(){
  if(busy)return;const v=$('#inp').value.trim(),f=$('#file').files[0];let src,parts;
  try{
-  if(f){if(f.size>18e6)return toast('El archivo supera 18 MB.');parts=[{inline_data:{mime_type:f.type||'application/pdf',data:await b64(f)}}];src={type:'file',name:f.name}}
+  if(f){if(f.size>14e6)return toast('El archivo supera 14 MB, el máximo que la IA acepta enviado directo. Recórtalo o baja su calidad.');parts=[{inline_data:{mime_type:f.type||'application/pdf',data:await b64(f)}}];src={type:'file',name:f.name,video:(f.type||'').startsWith('video/'),link:(v.match(TTR)||[])[0]}}
   else if(YT.test(v.split(/\s/).find(x=>YT.test(x))||'')){const u0=v.split(/\s/).find(x=>YT.test(x)),id=ytid(u0),u=id?'https://www.youtube.com/watch?v='+id:u0;src={type:'url',url:u,vt:VT[id]};parts=[{file_data:{file_uri:u}}]}
+  else if(TTR.test(v))return toast('Gemini no puede abrir enlaces de TikTok. Guarda el video en tu teléfono (Compartir → Guardar video) y adjúntalo con el botón Adjuntar.');
   else if(/^https?:\/\/\S+$/.test(v))return toast('Solo puedo leer enlaces de YouTube. Para otras páginas, pega el texto.');
   else if(v.length>=40){src={type:'text',text:v.slice(0,60000)};parts=[{text:'CONTENIDO:\n'+v.slice(0,60000)}]}
   else return toast('Pega un enlace de YouTube, un texto de al menos 40 caracteres o adjunta un archivo.');
@@ -200,7 +205,7 @@ async function run(){
   const a=$('#t0').value.trim(),b=$('#t1').value.trim();
   const seg=src.type==='url'&&(a||b)?` Limítate al segmento del video entre ${a||'00:00'} y ${b||'el final'}.`:'';
   busy=true;$('#go').disabled=true;$('#go').innerHTML='<span class="sp"></span>Resumiendo…';
-  const txt=await gem([{role:'user',parts:[...parts,{text:`Tarea: ${ins}${seg}${src.type==='url'?' Incluye marcas de tiempo [mm:ss] cuando ayuden a ubicar el dato.':''}`}]}]);
+  const txt=await gem([{role:'user',parts:[...parts,{text:`Tarea: ${ins}${seg}${src.type==='url'||src.video?' Incluye marcas de tiempo [mm:ss] cuando ayuden a ubicar el dato. Considera lo que se dice y lo que se ve en pantalla.':''}`}]}]);
   const title=(txt.match(/^#\s+(.+)/m)||[])[1]||(src.name||'Resumen');
   cur={id:Date.now(),title,style:STY[st][0],sk:st,date:new Date().toISOString(),src,summary:txt,chat:[]};
   if(src.type==='file')delete cur.src.data;
