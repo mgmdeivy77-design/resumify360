@@ -190,12 +190,25 @@ async function gem(contents,o={}){
  if(!p)throw new Error('Sin respuesta: el video puede ser privado o el contenido fue bloqueado.');
  return p.map(x=>x.text||'').join('')}
 const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+const setBtn=t=>{$('#go').disabled=true;$('#go').innerHTML='<span class="sp"></span>'+t};
+async function filePart(f){const mt=f.type||(/\.mp4$/i.test(f.name)?'video/mp4':'application/pdf');
+ if(f.size<=14e6)return{inline_data:{mime_type:mt,data:await b64(f)}};
+ if(!cfg.key)throw new Error('Primero pega tu API key de Gemini en Ajustes.');
+ setBtn('Subiendo archivo…');const K=encodeURIComponent(cfg.key),G='https://generativelanguage.googleapis.com/';
+ const h=await fetch(G+'upload/v1beta/files?key='+K,{method:'POST',headers:{'X-Goog-Upload-Protocol':'resumable','X-Goog-Upload-Command':'start','X-Goog-Upload-Header-Content-Length':String(f.size),'X-Goog-Upload-Header-Content-Type':mt,'Content-Type':'application/json'},body:JSON.stringify({file:{display_name:f.name.slice(0,80)}})}).catch(()=>{throw new Error('No pude iniciar la subida. Revisa tu conexión.')});
+ const up=h.headers.get('x-goog-upload-url');if(!h.ok||!up)throw new Error('La subida de archivos grandes no fue aceptada ('+h.status+'). Prueba con un archivo de menos de 14 MB.');
+ const r=await fetch(up,{method:'POST',headers:{'X-Goog-Upload-Offset':'0','X-Goog-Upload-Command':'upload, finalize'},body:f}).catch(()=>{throw new Error('Se cortó la subida. Revisa tu conexión e inténtalo de nuevo.')});
+ const j=await r.json().catch(()=>({}));if(!r.ok||!j.file)throw new Error('Falló la subida del archivo ('+r.status+').');
+ let F=j.file;setBtn('Procesando video…');
+ for(let i=0;i<60&&F.state==='PROCESSING';i++){await new Promise(z=>setTimeout(z,2000));F=await(await fetch(G+'v1beta/'+F.name+'?key='+K)).json()}
+ if(F.state&&F.state!=='ACTIVE')throw new Error(F.state==='FAILED'?'Gemini no pudo procesar el archivo.':'El archivo tardó demasiado en procesarse. Inténtalo de nuevo.');
+ return{file_data:{mime_type:F.mimeType||mt,file_uri:F.uri}}}
 const YT=/^https?:\/\/(www\.|m\.|music\.)?(youtube\.com|youtu\.be)\//i;
 function srcParts(it){return it.src.type==='url'?[{file_data:{file_uri:it.src.url}}]:it.src.type==='text'?[{text:'CONTENIDO:\n'+it.src.text}]:[{text:'CONTENIDO (resumen previo del documento):\n'+it.summary}]}
 async function run(){
  if(busy)return;const v=$('#inp').value.trim(),f=$('#file').files[0];let src,parts;
  try{
-  if(f){if(f.size>14e6)return toast('El archivo supera 14 MB, el máximo que la IA acepta enviado directo. Recórtalo o baja su calidad.');parts=[{inline_data:{mime_type:f.type||'application/pdf',data:await b64(f)}}];src={type:'file',name:f.name,video:(f.type||'').startsWith('video/'),link:(v.match(TTR)||[])[0]}}
+  if(f){if(f.size>300e6)return toast('El archivo supera 300 MB.');parts=[await filePart(f)];src={type:'file',name:f.name,video:(f.type||'').startsWith('video/'),link:(v.match(TTR)||[])[0]}}
   else if(YT.test(v.split(/\s/).find(x=>YT.test(x))||'')){const u0=v.split(/\s/).find(x=>YT.test(x)),id=ytid(u0),u=id?'https://www.youtube.com/watch?v='+id:u0;src={type:'url',url:u,vt:VT[id]};parts=[{file_data:{file_uri:u}}]}
   else if(TTR.test(v))return toast('Gemini no puede abrir enlaces de TikTok. Guarda el video en tu teléfono (Compartir → Guardar video) y adjúntalo con el botón Adjuntar.');
   else if(/^https?:\/\/\S+$/.test(v))return toast('Solo puedo leer enlaces de YouTube. Para otras páginas, pega el texto.');
